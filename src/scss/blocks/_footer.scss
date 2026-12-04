@@ -1169,15 +1169,15 @@
 }
 
 /**
- * ---- Option: centred content -----------------------------------------------
+ * ---- Option: centred content on mobile -------------------------------------
  *
  * Every column, and the copyright row, set down the middle instead of on the
- * left edge. All behind `--align-center`, so a footer that never chose is
- * untouched. The pieces that align themselves — the logo's flex row, core's
+ * left edge, on a phone only. All behind `--align-center-mobile`, so a footer
+ * that never chose is untouched. The pieces that align themselves — the logo's flex row, core's
  * menu lists, the contact rows' icon grid, the social icons and the accent
  * rule under each heading — are each turned to the centre here.
  */
-.bridge-footer--align-center {
+@mixin bridge-footer-centred {
 	.bridge-footer__col {
 		align-items: center;
 		text-align: center;
@@ -1215,5 +1215,13 @@
 	.bridge-footer__legal-inner {
 		justify-content: center;
 		text-align: center;
+	}
+}
+
+// The same, only while the footer is a single column (see the grid on
+// `.bridge-footer__inner`, which goes to two columns at 38rem).
+@media (width < 38rem) {
+	.bridge-footer--align-center-mobile {
+		@include bridge-footer-centred;
 	}
 }

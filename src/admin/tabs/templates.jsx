@@ -670,20 +670,21 @@ export function TemplatesTab({ draft, payload, setGroup, setHeader }) {
 
 				{/* Columns and Hybrid only: Simple is a single line. */}
 				{draft.footer.style !== 'simple' && (
-					<SelectControl
-						label={__('Content alignment', 'bridge')}
-						value={draft.footer.align ?? 'left'}
-						options={[
-							{ label: __('Left', 'bridge'), value: 'left' },
-							{ label: __('Centre', 'bridge'), value: 'center' },
-						]}
-						onChange={(value) => setGroup('footer', 'align', value)}
+					<ToggleControl
+						label={__('Centre content on mobile', 'bridge')}
+						checked={draft.footer.align === 'center-mobile'}
+						onChange={(on) =>
+							setGroup(
+								'footer',
+								'align',
+								on ? 'center-mobile' : 'left'
+							)
+						}
 						help={__(
-							'Centre lines up each column, and the copyright row, down the middle.',
+							'On phones, where the footer is one column, centres the logo, menus, icons and copyright row.',
 							'bridge'
 						)}
 						__nextHasNoMarginBottom
-						__next40pxDefaultSize
 					/>
 				)}
 

@@ -1556,8 +1556,9 @@ function bridge_token_constraints(): array
 			'style'           => array('options' => array('simple', 'columns', 'hybrid')),
 			'ctaStyle'        => array('options' => array('outline', 'fill')),
 			// Where the Columns and Hybrid footers set their content: `left`
-			// is every footer drawn before this existed.
-			'align'           => array('options' => array('left', 'center')),
+			// is every footer drawn before this existed; `center-mobile`
+			// centres it on phones only.
+			'align'           => array('options' => array('left', 'center-mobile')),
 			'locationsNameSize' => array('options' => array('large', 'x-large')),
 			'backgroundColor' => array('options' => array_keys(bridge_palette_slugs())),
 			// How far the copyright row is pushed off the footer's own colour.
@@ -1894,8 +1895,9 @@ function bridge_token_defaults(): array
 			// The short accent rule under each column heading. On by default,
 			// because every footer drew it before this was a setting.
 			'headingAccent'   => true,
-			// Left, as every footer was before this was a setting; `center`
-			// centres each column and the bottom row.
+			// Left, as every footer was before this was a setting;
+			// `center-mobile` centres each column and the bottom row while
+			// the footer is one column (under 38rem).
 			'align'           => 'left',
 			// The Hybrid layout's button, under the social icons in its last
 			// column. Off until switched on, and drawn only with a label and a

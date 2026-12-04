@@ -114,9 +114,10 @@ if ( $bridge_hybrid ) {
 	$bridge_classes[] = 'bridge-footer--hybrid';
 }
 
-// Centred content: opt in, so a footer that never chose keeps its left edge.
-if ( 'center' === ( $bridge_footer['align'] ?? 'left' ) ) {
-	$bridge_classes[] = 'bridge-footer--align-center';
+// Centred on a phone, where the footer is one column. Opt in, so a footer
+// that never chose keeps its left edge.
+if ( 'center-mobile' === ( $bridge_footer['align'] ?? 'left' ) ) {
+	$bridge_classes[] = 'bridge-footer--align-center-mobile';
 }
 
 // A colour of its own for the copyright row. Class and properties only when

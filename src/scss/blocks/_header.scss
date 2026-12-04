@@ -2361,6 +2361,53 @@ body:has(.bridge-header--sticky.is-scrolled:not(.bridge-header--transparent)) {
 	}
 }
 
+/**
+ * Hybrid and Left Burger on a phone: the logo centred.
+ *
+ * Three columns — the burger, the logo, and whatever the far end still holds
+ * (the call to action between 600px and the panel breakpoint, nothing below)
+ * — with the two outer tracks the same width, so the logo sits on the
+ * centre of the row rather than in the middle of what is left after the
+ * burger. The group that holds the burger and the logo steps aside
+ * (`display: contents`) so both are items of the row's grid; the bar beside
+ * them is already hidden at this width.
+ */
+@media (max-width: nav.$panel) {
+	.bridge-header--hybrid .bridge-header__row {
+		display: grid;
+		grid-template-columns:
+			minmax(var(--bridge-nav-toggle-size, 44px), 1fr)
+			minmax(0, auto)
+			minmax(var(--bridge-nav-toggle-size, 44px), 1fr);
+		align-items: center;
+		column-gap: var(--wp--preset--spacing--30);
+	}
+
+	.bridge-header--hybrid .bridge-header__row > .bridge-header__start {
+		display: contents;
+	}
+
+	.bridge-header--hybrid .bridge-header__start > .bridge-nav--burger {
+		grid-column: 1;
+		justify-self: start;
+		margin-inline-end: 0;
+	}
+
+	.bridge-header--hybrid .bridge-header__row .bridge-header__logo {
+		grid-column: 2;
+		justify-self: center;
+	}
+
+	.bridge-header--hybrid .bridge-header__row .bridge-header__logo :where(img, svg) {
+		object-position: center;
+	}
+
+	.bridge-header--hybrid .bridge-header__row > .bridge-header__end {
+		grid-column: 3;
+		justify-self: end;
+	}
+}
+
 // And at any width where header.js has found the bar does not fit. The two are
 // one state wearing two triggers, so the declarations are written once and
 // included twice rather than kept in step by hand.

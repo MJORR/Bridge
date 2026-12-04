@@ -1555,6 +1555,9 @@ function bridge_token_constraints(): array
 			// but the options screen lists them in this order.
 			'style'           => array('options' => array('simple', 'columns', 'hybrid')),
 			'ctaStyle'        => array('options' => array('outline', 'fill')),
+			// Where the Columns and Hybrid footers set their content: `left`
+			// is every footer drawn before this existed.
+			'align'           => array('options' => array('left', 'center')),
 			'locationsNameSize' => array('options' => array('large', 'x-large')),
 			'backgroundColor' => array('options' => array_keys(bridge_palette_slugs())),
 			// How far the copyright row is pushed off the footer's own colour.
@@ -1891,6 +1894,9 @@ function bridge_token_defaults(): array
 			// The short accent rule under each column heading. On by default,
 			// because every footer drew it before this was a setting.
 			'headingAccent'   => true,
+			// Left, as every footer was before this was a setting; `center`
+			// centres each column and the bottom row.
+			'align'           => 'left',
 			// The Hybrid layout's button, under the social icons in its last
 			// column. Off until switched on, and drawn only with a label and a
 			// link — the same rule the header's call to action follows.
@@ -2939,6 +2945,7 @@ function bridge_sanitize_tokens(array $raw): array
 		// accent, and should go on drawing it.
 		'legalBorder'     => array_key_exists('legalBorder', $raw_footer) ? ! empty($raw_footer['legalBorder']) : true,
 		'headingAccent'   => array_key_exists('headingAccent', $raw_footer) ? ! empty($raw_footer['headingAccent']) : true,
+		'align'           => bridge_pick_token('footer', 'align', $raw_footer['align'] ?? '', $defaults['footer']['align']),
 		'cta'             => array(
 			'enabled' => ! empty($raw_footer_cta['enabled']),
 			'label'   => sanitize_text_field((string) ($raw_footer_cta['label'] ?? '')),

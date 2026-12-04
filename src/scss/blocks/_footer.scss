@@ -1167,3 +1167,53 @@
 .bridge-footer--no-legal-border .bridge-footer__legal {
 	border-block-start: 0;
 }
+
+/**
+ * ---- Option: centred content -----------------------------------------------
+ *
+ * Every column, and the copyright row, set down the middle instead of on the
+ * left edge. All behind `--align-center`, so a footer that never chose is
+ * untouched. The pieces that align themselves — the logo's flex row, core's
+ * menu lists, the contact rows' icon grid, the social icons and the accent
+ * rule under each heading — are each turned to the centre here.
+ */
+.bridge-footer--align-center {
+	.bridge-footer__col {
+		align-items: center;
+		text-align: center;
+	}
+
+	.bridge-footer__logo {
+		justify-content: center;
+	}
+
+	.bridge-footer__heading::after {
+		inset-inline-start: 50%;
+		translate: -50% 0;
+	}
+
+	.bridge-footer__nav,
+	.bridge-footer__nav .wp-block-navigation__container {
+		align-items: center;
+		justify-content: center;
+	}
+
+	.bridge-footer__contact-list {
+		align-items: center;
+	}
+
+	.bridge-footer__contact-item {
+		grid-template-columns: var(--bridge-footer-icon) auto;
+		justify-content: center;
+		text-align: start;
+	}
+
+	.bridge-footer__social {
+		justify-content: center;
+	}
+
+	.bridge-footer__legal-inner {
+		justify-content: center;
+		text-align: center;
+	}
+}

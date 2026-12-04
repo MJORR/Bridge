@@ -114,6 +114,11 @@ if ( $bridge_hybrid ) {
 	$bridge_classes[] = 'bridge-footer--hybrid';
 }
 
+// Centred content: opt in, so a footer that never chose keeps its left edge.
+if ( 'center' === ( $bridge_footer['align'] ?? 'left' ) ) {
+	$bridge_classes[] = 'bridge-footer--align-center';
+}
+
 // A colour of its own for the copyright row. Class and properties only when
 // one is chosen; without it the row is the shade of the footer it always was.
 $bridge_legal_color = sanitize_key( (string) ( $bridge_footer['legalColor'] ?? '' ) );

@@ -668,6 +668,25 @@ export function TemplatesTab({ draft, payload, setGroup, setHeader }) {
 					]}
 				/>
 
+				{/* Columns and Hybrid only: Simple is a single line. */}
+				{draft.footer.style !== 'simple' && (
+					<SelectControl
+						label={__('Content alignment', 'bridge')}
+						value={draft.footer.align ?? 'left'}
+						options={[
+							{ label: __('Left', 'bridge'), value: 'left' },
+							{ label: __('Centre', 'bridge'), value: 'center' },
+						]}
+						onChange={(value) => setGroup('footer', 'align', value)}
+						help={__(
+							'Centre lines up each column, and the copyright row, down the middle.',
+							'bridge'
+						)}
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+					/>
+				)}
+
 				<SelectControl
 					label={__('Background', 'bridge')}
 					value={draft.footer.backgroundColor}

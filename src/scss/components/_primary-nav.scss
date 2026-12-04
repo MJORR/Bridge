@@ -1166,6 +1166,19 @@
 		min-height: 0;
 		margin: 0;
 		padding: var(--bridge-nav-panel-pad-block) var(--bridge-nav-panel-inset);
+		// The panel is a full window tall but starts under the header, so its
+		// foot is below the screen by the header's height (and the toolbar's,
+		// when logged in). Padded by that much, so the last rows can always be
+		// scrolled into view rather than sitting under the fold of a page core
+		// has locked. Measured by header.js; at worst a little extra space at
+		// the end of the list.
+		--bridge-nav-panel-below: calc(
+			var(--bridge-header-height, 0px) + var(--bridge-admin-bar, 0px)
+		);
+
+		padding-block-end: calc(
+			var(--bridge-nav-panel-pad-block) + var(--bridge-nav-panel-below)
+		);
 		background-color: var(
 			--bridge-nav-panel-bg,
 			var(--wp--preset--color--primary)

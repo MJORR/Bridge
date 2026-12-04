@@ -46,6 +46,7 @@ $bridge_justify = array(
 	'centre'  => 'center',
 	'two-row' => 'left',
 	'hybrid'  => 'left',
+	'burger-left' => 'left',
 );
 $bridge_justify = $bridge_justify[ $bridge_layout ] ?? 'right';
 
@@ -58,6 +59,12 @@ $bridge_classes = array(
 	// stylesheet and stays in step with the rest of the site's gutters.
 	'has-global-padding',
 );
+
+// Left Burger is Hybrid without the locations dropdown, so it wears Hybrid's
+// class too and every Hybrid rule in the stylesheet applies to it.
+if ( 'burger-left' === $bridge_layout ) {
+	$bridge_classes[] = 'bridge-header--hybrid';
+}
 
 if ( ! empty( $bridge_header['sticky'] ) ) {
 	$bridge_classes[] = 'bridge-header--sticky';
@@ -423,7 +430,9 @@ if ( '' !== $bridge_cta_text ) {
 }
 
 $bridge_logo = bridge_header_logo( $bridge_header, $bridge_background );
-$bridge_hybrid = 'hybrid' === $bridge_layout;
+// Left Burger shares all of Hybrid's markup; it only leaves out the
+// locations dropdown (see below).
+$bridge_hybrid = in_array( $bridge_layout, array( 'hybrid', 'burger-left' ), true );
 
 // The primary menu's size is a Theme Options choice; the top bar below keeps
 // its own fixed `small`.
@@ -603,7 +612,8 @@ if ( '' === $bridge_locations_label ) {
 	$bridge_locations_label = __( 'Locations', 'bridge' );
 }
 
-if ( ! empty( $bridge_header['locations']['enabled'] ) ) {
+// Left Burger never has the dropdown, whatever the switch says.
+if ( 'burger-left' !== $bridge_layout && ! empty( $bridge_header['locations']['enabled'] ) ) {
 	// From the Site Options locations when the source says so; from the menu
 	// otherwise, which is what every site did before there was a choice.
 	$bridge_location_links = ( 'site' === ( $bridge_header['locations']['source'] ?? 'menu' ) && function_exists( 'bridge_site_locations_links' ) )
@@ -661,7 +671,7 @@ $bridge_wrapper = get_block_wrapper_attributes(
 
 // The two arrangements differ only in whether the logo and the menu share a
 // row or stack; everything inside them is identical.
-$bridge_body_class = in_array( $bridge_layout, array( 'left', 'hybrid' ), true ) ? 'bridge-header__row' : 'bridge-header__stack';
+$bridge_body_class = in_array( $bridge_layout, array( 'left', 'hybrid', 'burger-left' ), true ) ? 'bridge-header__row' : 'bridge-header__stack';
 
 ?>
 <div <?php echo $bridge_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped — built by core. ?>>

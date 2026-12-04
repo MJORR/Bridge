@@ -1527,7 +1527,10 @@ function bridge_token_constraints(): array
 			// one row — the panel the button opens is the whole site, so the
 			// bar beside the logo can drop out when it runs short of room
 			// without anything becoming unreachable.
-			'layout'       => array('options' => array('left', 'centre', 'two-row', 'hybrid')),
+			// `burger-left` is Hybrid without the locations dropdown: the same
+			// button, logo and bar, drawn by the same markup and styles.
+			// Appended, never inserted — the stored value is the word.
+			'layout'       => array('options' => array('left', 'centre', 'two-row', 'hybrid', 'burger-left')),
 			'contrast'     => array('options' => array('auto', 'light', 'dark')),
 			// The primary menu's type size, as a font-size preset slug. Only the
 			// two steps that read as a menu bar: `small` is what the header has

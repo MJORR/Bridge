@@ -40,7 +40,7 @@ add_action('login_enqueue_scripts', function (): void {
 				background-position: center;
 				background-repeat: no-repeat;
 				width: 100%%;
-				height: 80px;
+				height: 160px;
 			}
 		</style>',
 		esc_url($src)

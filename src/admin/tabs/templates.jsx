@@ -111,6 +111,11 @@ export function TemplatesTab({ draft, payload, setGroup, setHeader }) {
 							label: __('Hybrid', 'bridge'),
 							hint: __('Menu button, logo, menu', 'bridge'),
 						},
+						{
+							value: 'burger-left',
+							label: __('Left Burger', 'bridge'),
+							hint: __('Hybrid without locations', 'bridge'),
+						},
 					]}
 				/>
 
@@ -133,7 +138,7 @@ export function TemplatesTab({ draft, payload, setGroup, setHeader }) {
 
 				{/* Hybrid only: the one layout with a menu button beside a
 				    menu bar, so the only one where the two can differ. */}
-				{header.layout === 'hybrid' && (
+				{['hybrid', 'burger-left'].includes(header.layout) && (
 					<SelectControl
 						label={__('Menu button opens', 'bridge')}
 						value={String(header.menus.burger ?? 0)}
@@ -206,82 +211,89 @@ export function TemplatesTab({ draft, payload, setGroup, setHeader }) {
 					__nextHasNoMarginBottom
 				/>
 
-				<ToggleControl
-					label={__('Locations dropdown', 'bridge')}
-					checked={Boolean(header.locations?.enabled)}
-					onChange={(on) => setHeader('locations.enabled', on)}
-					help={__(
-						'A dropdown of your locations beside the header button. On phones it moves into the menu.',
-						'bridge'
-					)}
-					__nextHasNoMarginBottom
-				/>
+				{/* Left Burger is Hybrid without the dropdown. */}
+				{header.layout !== 'burger-left' && (
+					<ToggleControl
+						label={__('Locations dropdown', 'bridge')}
+						checked={Boolean(header.locations?.enabled)}
+						onChange={(on) => setHeader('locations.enabled', on)}
+						help={__(
+							'A dropdown of your locations beside the header button. On phones it moves into the menu.',
+							'bridge'
+						)}
+						__nextHasNoMarginBottom
+					/>
+				)}
 
-				{header.locations?.enabled && (
-					<>
-						<TextControl
-							label={__('Dropdown label', 'bridge')}
-							value={header.locations?.label ?? ''}
-							onChange={(value) =>
-								setHeader('locations.label', value)
-							}
-							placeholder={__('Locations', 'bridge')}
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-						<SelectControl
-							label={__('Links from', 'bridge')}
-							value={header.locations?.source ?? 'menu'}
-							options={[
-								{
-									label: __('A menu', 'bridge'),
-									value: 'menu',
-								},
-								{
-									label: __(
-										'Site Options locations',
-										'bridge'
-									),
-									value: 'site',
-								},
-							]}
-							onChange={(value) =>
-								setHeader('locations.source', value)
-							}
-							help={
-								header.locations?.source === 'site'
-									? __(
-											'Lists each location from Site Options that has a page link.',
-											'bridge'
-										)
-									: __(
-											'The links in a menu built in the Site Editor.',
-											'bridge'
-										)
-							}
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-						{header.locations?.source !== 'site' && (
-							<SelectControl
-								label={__('Dropdown menu', 'bridge')}
-								value={String(header.menus.locations ?? 0)}
-								options={menuOptions(
-									__('None — hide the dropdown', 'bridge')
-								)}
+				{header.layout !== 'burger-left' &&
+					header.locations?.enabled && (
+						<>
+							<TextControl
+								label={__('Dropdown label', 'bridge')}
+								value={header.locations?.label ?? ''}
 								onChange={(value) =>
-									setHeader('menus.locations', Number(value))
+									setHeader('locations.label', value)
 								}
-								help={__(
-									'Lists each link in this menu. Menus are built in the Site Editor.',
-									'bridge'
-								)}
+								placeholder={__('Locations', 'bridge')}
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
 							/>
-						)}
-					</>
-				)}
+							<SelectControl
+								label={__('Links from', 'bridge')}
+								value={header.locations?.source ?? 'menu'}
+								options={[
+									{
+										label: __('A menu', 'bridge'),
+										value: 'menu',
+									},
+									{
+										label: __(
+											'Site Options locations',
+											'bridge'
+										),
+										value: 'site',
+									},
+								]}
+								onChange={(value) =>
+									setHeader('locations.source', value)
+								}
+								help={
+									header.locations?.source === 'site'
+										? __(
+												'Lists each location from Site Options that has a page link.',
+												'bridge'
+											)
+										: __(
+												'The links in a menu built in the Site Editor.',
+												'bridge'
+											)
+								}
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+							{header.locations?.source !== 'site' && (
+								<SelectControl
+									label={__('Dropdown menu', 'bridge')}
+									value={String(header.menus.locations ?? 0)}
+									options={menuOptions(
+										__('None — hide the dropdown', 'bridge')
+									)}
+									onChange={(value) =>
+										setHeader(
+											'menus.locations',
+											Number(value)
+										)
+									}
+									help={__(
+										'Lists each link in this menu. Menus are built in the Site Editor.',
+										'bridge'
+									)}
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+								/>
+							)}
+						</>
+					)}
 
 				<ToggleControl
 					label={__('CTA button', 'bridge')}

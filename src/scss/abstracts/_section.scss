@@ -74,6 +74,13 @@ $two-column: 48rem;
 // stylelint-disable at-rule-empty-line-before -- `} @else {` is one construct
 // with `@if`; a blank line between them would break the pair apart.
 @mixin container($width: wide) {
+	// The page gutter: Theme Options → Page side padding, which WordPress
+	// publishes on <body> as the root padding. It was the M spacing step
+	// written in directly, so bands kept M whatever the setting said while the
+	// header, footer and hero followed it. The fallback is the default
+	// setting, XL.
+	--bridge-page-gutter: var(--wp--style--root--padding-left, var(--wp--preset--spacing--60));
+
 	@if $width == narrow {
 		// The gutter is added *outside* `contentSize` rather than spent inside
 		// it. Everything is `border-box`, so a bare `max-width: contentSize`
@@ -89,7 +96,7 @@ $two-column: 48rem;
 		max-width: calc(
 			var(--wp--style--global--content-size) +
 				2 *
-				var(--wp--preset--spacing--40)
+				var(--bridge-page-gutter)
 		);
 		// stylelint-enable scss/operator-no-newline-after
 	} @else {
@@ -101,13 +108,13 @@ $two-column: 48rem;
 		max-width: calc(
 			var(--wp--style--global--wide-size) +
 				2 *
-				var(--wp--preset--spacing--40)
+				var(--bridge-page-gutter)
 		);
 		// stylelint-enable scss/operator-no-newline-after
 	}
 
 	margin-inline: auto;
-	padding-inline: var(--wp--preset--spacing--40);
+	padding-inline: var(--bridge-page-gutter);
 }
 // stylelint-enable at-rule-empty-line-before
 

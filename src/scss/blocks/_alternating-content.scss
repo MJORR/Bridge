@@ -365,7 +365,7 @@ $mask-shift: calc(
 	 */
 	&--full {
 		--bridge-alternating-edge: max(
-			var(--wp--preset--spacing--40),
+			var(--wp--style--root--padding-left, var(--wp--preset--spacing--60)),
 			calc((100vw - var(--wp--style--global--wide-size)) / 2)
 		);
 	}
@@ -591,7 +591,7 @@ $mask-shift: calc(
 	// Stacked, the copy takes the ordinary page gutter. The two rules below
 	// replace the padding the moment there is room for two columns.
 	&--full &__copy {
-		padding-inline: var(--wp--preset--spacing--40);
+		padding-inline: var(--wp--style--root--padding-left, var(--wp--preset--spacing--60));
 
 		// The words stay optically centred against a picture that may now be
 		// considerably taller than they are — `stretch` on the row is for the

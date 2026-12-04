@@ -251,7 +251,7 @@ body:has(.bridge-header--transparent) .bridge-search__head {
 		--wp--custom--section-padding,
 		var(--wp--preset--spacing--70)
 	);
-	padding-inline: var(--wp--preset--spacing--40);
+	padding-inline: var(--wp--style--root--padding-left, var(--wp--preset--spacing--60));
 
 	&-inner {
 		max-width: 34rem;

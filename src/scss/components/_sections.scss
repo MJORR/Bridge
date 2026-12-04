@@ -202,7 +202,8 @@
 	.is-style-bridge-accent,
 	.is-style-bridge-alternative
 ):not(.bridge-band) {
-	padding-inline: var(--wp--preset--spacing--40);
+	// The page gutter (Theme Options → Page side padding).
+	padding-inline: var(--wp--style--root--padding-left, var(--wp--preset--spacing--60));
 }
 
 /**

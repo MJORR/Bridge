@@ -268,9 +268,9 @@
     "spacing": {
       "padding": {
         "top": "0",
-        "right": "var(--wp--preset--spacing--40)",
+        "right": "var(--wp--preset--spacing--60)",
         "bottom": "0",
-        "left": "var(--wp--preset--spacing--40)"
+        "left": "var(--wp--preset--spacing--60)"
       },
       "blockGap": "var(--wp--preset--spacing--40)"
     },

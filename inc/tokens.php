@@ -1933,7 +1933,8 @@ function bridge_token_defaults(): array
 			'spacingBase'      => 1.5,
 			'spacingIncrement' => 1.5,
 			'blockGap'         => '40',
-			'rootPadding'      => '40',
+			// XL: about 26px a side on a phone, 36px on a wide screen.
+			'rootPadding'      => '60',
 			// The air above and below a section. Two steps above the page's
 			// side padding: vertical rhythm carries the separation between one
 			// section and the next, where the horizontal gutter only has to

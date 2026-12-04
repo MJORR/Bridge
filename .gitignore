@@ -7,3 +7,4 @@ dist/*.map
 *.log
 .claude/
 /prompt/
+/tests/
